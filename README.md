@@ -29,3 +29,9 @@ O deploy do GitHub usa a pasta `public` para a vitrine e `api/handler.js` para a
 - `local.js` serve arquivos e a API JSON. A leitura pública em `GET /api/catalog` retorna apenas produtos publicados. A sessão iniciada em `POST /api/login` permite `GET /api/admin`, `POST /api/products`, `PUT` e `DELETE /api/products/:id`, `PUT /api/phone` e `POST /api/logout`. Os preços são inteiros em centavos.
 - `public/art.js` e `public/flowers.css` definem as ilustrações. Preserve a ordem dos estilos existentes ao adicionar composições, pois o banco armazena seus índices. As fontes locais DM Sans e Fraunces estão sob a SIL Open Font License. Os textos das licenças acompanham os arquivos.
 - `npm test` verifica a API num banco isolado, incluindo autenticação, validação, publicação, persistência após reinício e exclusão.
+
+### Arte da abertura
+
+A peônia usa três camadas de pétalas, com curvas em CSS `shape()` e uma alternativa arredondada para navegadores antigos. As dimensões, a luz e o ângulo de cada pétala são definidos em `public/art.js`. Os estilos ficam em `public/flowers.css`. A animação de aproximação roda uma vez e a queda das pétalas pausa quando a seção sai da tela.
+
+O arquivo `public/fonts/flora-heading.woff2` contém apenas os caracteres de “por você.” em Fraunces itálica. Ao trocar essa frase, atualize o subconjunto e a regra `unicode-range` em `public/style.css`. A fonte original foi preservada na mesma pasta, com a licença em `fraunces.txt`.

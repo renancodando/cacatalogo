@@ -11,8 +11,9 @@
 }
 @font-face {
   font-family: Fraunces;
-  src: url(/fonts/fraunces-latin-500-italic.woff2);
+  src: url(/fonts/flora-heading.woff2);
   font-style: italic;
+  unicode-range: U+0020, U+002E, U+0063, U+006F, U+0070, U+0072, U+0076, U+00EA;
   font-display: swap;
 }
 :root {
@@ -579,9 +580,6 @@ footer .logo {
   .intro {
     padding: 36px 0;
   }
-  .landscape {
-    transform-origin: bottom center;
-  }
 }
 @media (max-width: 900px) {
   nav {
@@ -679,19 +677,6 @@ footer .logo {
   h1 {
     font-size: clamp(38px, 10.9vw, 60px);
     margin: 14px auto 0;
-  }
-  #garden {
-    position: relative;
-    right: auto;
-    width: min(110%, 490px);
-    margin: 5px auto 0;
-    left: 50%;
-    margin-inline: 0;
-    transform: translateX(-50%);
-    aspect-ratio: 700/420;
-  }
-  .landscape {
-    transform: scaleY(0.9);
   }
   #catalogo {
     padding-block: 30px 50px;
@@ -1096,58 +1081,6 @@ textarea {
     font-size: 21px;
   }
 }
-/* Diffuse daylight across the storefront */
-.hero {
-  position: relative;
-  isolation: isolate;
-  background: linear-gradient(108deg, #f5e3df, #fff4ed 43%, #ecd8c9 74%, #d7b9ad);
-}
-.hero:before,
-.hero:after {
-  content: '';
-  position: absolute;
-  inset: -30%;
-  pointer-events: none;
-  z-index: -1;
-  background: linear-gradient(
-    117deg,
-    transparent 9%,
-    #9464542b 15%,
-    transparent 21% 26%,
-    #a35b4117 30%,
-    transparent 35% 46%,
-    #a1554314 52%,
-    transparent 57%,
-    #90463624 68%,
-    transparent 72%
-  );
-}
-.hero:after {
-  inset: -27% auto auto -6%;
-  height: 75%;
-  width: 26%;
-  opacity: 0.29;
-  background:
-    radial-gradient(ellipse 37% 13% at 27% 64%, #625541, transparent),
-    radial-gradient(ellipse 30% 11% at 20% 82%, #7c6e55, transparent),
-    radial-gradient(ellipse 37% 14% at 59% 50%, #655641, transparent);
-  transform: rotate(-28deg);
-  filter: blur(16px);
-}
-.eyebrow {
-  color: #8c3849;
-  letter-spacing: 2.6px;
-  font-weight: 650;
-}
-.intro .primary {
-  position: relative;
-  overflow: hidden;
-  background: #671d33;
-  box-shadow: 0 6px 18px #5f142428;
-}
-.intro .primary:hover {
-  background: #8c2843;
-}
 .intro .primary:after {
   content: '';
   position: absolute;
@@ -1198,15 +1131,9 @@ textarea {
     scale: 1.24;
   }
 }
-@keyframes daylight {
-  to {
-    transform: translateX(4%) skewX(-4deg);
-    opacity: 0.74;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .intro > * {
-    animation: unfold 0.75s both;
+    animation: unfold 0.55s backwards;
   }
   .intro h1 {
     animation-delay: 0.06s;
@@ -1223,9 +1150,7 @@ textarea {
   .intro .primary:hover:after {
     animation: shine 0.7s;
   }
-  .hero:before {
-    animation: daylight 10s ease-in-out alternate infinite;
-  }
+
   .like[aria-pressed='true'] .heart {
     animation: pulse 0.36s;
   }
@@ -1233,7 +1158,7 @@ textarea {
     animation: slide-in 0.28s cubic-bezier(0.2, 0.6, 0.26, 1);
   }
   .card {
-    animation: unfold 0.42s both;
+    animation: unfold 0.42s backwards;
   }
   .card:nth-child(4n + 2) {
     animation-delay: 0.045s;
@@ -1243,26 +1168,6 @@ textarea {
   }
   .card:nth-child(4n) {
     animation-delay: 0.135s;
-  }
-}
-@media (min-width: 1600px) {
-  #garden {
-    right: -2%;
-  }
-  .hero {
-    background: linear-gradient(110deg, #f4e2de, #fff5ed 42%, #dfc4b8);
-  }
-}
-@media (max-width: 700px) {
-  .hero .drift {
-    left: 18%;
-    animation-duration: 10s;
-  }
-  .hero .second {
-    left: 45%;
-  }
-  .hero .third {
-    left: 92%;
   }
 }
 .motion {
@@ -1299,9 +1204,7 @@ textarea {
   margin-left: 3px;
 }
 .hero:is(.paused, .offscreen) :is(.drift, .bouquet),
-.hero:is(.paused, .offscreen):before,
-body:has(dialog[open]) .hero :is(.drift, .bouquet),
-body:has(dialog[open]) .hero:before {
+body:has(dialog[open]) .hero :is(.drift, .bouquet) {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1322,5 +1225,114 @@ body:has(dialog[open]) .hero:before {
     bottom: 14px;
     width: 34px;
     height: 34px;
+  }
+}
+/* Studio portrait */
+.hero {
+  color: #fff7ef;
+}
+.hero .intro {
+  padding-block: clamp(55px, 5.4vw, 86px);
+}
+.hero h1 {
+  font-size: clamp(48px, 5.65vw, 82px);
+  line-height: 1.01;
+  margin: 25px 0 21px;
+  letter-spacing: -0.049em;
+}
+.hero em {
+  color: #ffadac;
+}
+.hero .eyebrow {
+  color: #ffcbba;
+  font-weight: 600;
+  letter-spacing: 0.23em;
+  font-size: 11px;
+}
+.hero .eyebrow i {
+  height: 1px;
+  background: currentColor;
+  width: 38px;
+}
+.hero .intro p {
+  color: #f4dfdb;
+  line-height: 1.6;
+  font-weight: 400;
+  margin-bottom: 32px;
+}
+.hero .primary {
+  position: relative;
+  overflow: hidden;
+  background: #ffddd2;
+  color: #441322;
+  min-height: 54px;
+  padding-inline: 27px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.hero .primary:hover {
+  background: #fff6ee;
+}
+.hero .motion {
+  color: white;
+  border: 1px solid #fff6;
+  background: #260d1c61;
+}
+.hero .motion:hover {
+  background: #601d32;
+}
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: 5.8vw;
+  }
+  .hero .intro {
+    padding-block: 44px;
+  }
+}
+@media (max-width: 700px) {
+  .hero .intro {
+    padding: 36px 0 0;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 11.5vw, 60px);
+    margin: 18px 0;
+  }
+  .hero .intro p {
+    margin-bottom: 21px;
+    line-height: 1.5;
+  }
+  .hero .primary {
+    min-height: 48px;
+  }
+  .hero .eyebrow {
+    font-size: 10px;
+  }
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 60% -25%, #8d293542, transparent 52%),
+    radial-gradient(ellipse at 0% 74%, #6d12294f, transparent 47%),
+    radial-gradient(ellipse at 51% 48%, #54132466, transparent 66%),
+    linear-gradient(119deg, #220b14, #360d19 40%, #1a0812 80%);
+}
+.hero .wrap:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 7px at 49% 75%, #ffc29321, transparent 98%),
+    radial-gradient(circle 4px at 46% 73%, #ffc2931a, transparent 98%),
+    radial-gradient(circle 29px at 48% 87%, #ffcea80b, transparent 98%),
+    radial-gradient(circle 45px at 52% 3%, #ffe3a00f, transparent 98%);
+}
+@media (max-width: 700px) {
+  .hero .wrap:before {
+    display: none;
+  }
+  .hero {
+    background:
+      radial-gradient(ellipse at 63% 50%, #611529, transparent 63%),
+      linear-gradient(#260e1a, #38101b 64%, #120b10);
   }
 }

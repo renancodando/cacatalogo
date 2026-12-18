@@ -28,7 +28,7 @@ for (const path of [
   'art.js',
   'ui.js',
   'fonts/fraunces-latin-500-normal.woff2',
-  'fonts/fraunces-latin-500-italic.woff2',
+  'fonts/flora-heading.woff2',
   'fonts/dm-sans-latin-wght-normal.woff2',
 ]) {
   const body = readFileSync('public/' + path)

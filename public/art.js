@@ -2,71 +2,28 @@
 // A deterministic sequence keeps individual petals irregular across re-renders.
 const repeat = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join('')
 const variation = (i) => Math.sin(i * 97.371) * 0.5 + 0.5
-const at = (x, y, d, a = 0) =>
-  `left:${x}em;top:${y}em;width:${d}em;height:${d}em;transform:translate(-50%,-50%) rotate(${a}deg)`
 function bloom(name, x, y, d, angle, tilt = 1) {
   const [kind, color] = name.split(' ')
-  const large = d > 100
   let petals
   if (kind === 'rose') {
-    const count = large ? 24 : 15
+    const count = 15
     petals = repeat(count, (i) => {
       const radius = 1 - (0.956 * i) / count
-      const rotation = i * (large ? 78 : 103) + i * i * 0.47 + variation(x + i) * 30
+      const rotation = i * 103 + i * i * 0.47 + variation(x + i) * 30
       return `<b style="transform:rotate(${rotation.toFixed(1)}deg) scale(${(radius * (0.88 + variation(i + x) * 0.23)).toFixed(3)},${radius.toFixed(3)})"></b>`
     })
   } else if (kind === 'tulip') {
     petals = '<b></b><b></b><b></b><b></b>'
   } else {
-    const n = kind === 'daisy' ? 22 : kind === 'mum' ? (large ? 58 : 29) : 10
+    const n = kind === 'daisy' ? 22 : kind === 'mum' ? 29 : 10
     petals = repeat(n, (i) => {
       const s = kind === 'mum' ? 1 - (i / n) * 0.79 : 1 - variation(i + y) * 0.17
       const a = kind === 'mum' ? i * 137.51 : (i * 360) / n
       return `<b style="transform:rotate(${(a + variation(i + x) * 6).toFixed(1)}deg) scale(${s.toFixed(2)})"></b>`
     })
-    const pollen =
-      kind === 'silk' && large
-        ? repeat(
-            38,
-            (i) =>
-              `<i style="transform:rotate(${i * 9.47}deg) scaleY(${(0.68 + variation(i) * 0.35).toFixed(2)})"></i>`,
-          )
-        : ''
-    petals += '<u>' + pollen + '</u>'
+    petals += '<u></u>'
   }
-  if (
-    large &&
-    (color === 'blush' ||
-      (color === 'berry' && kind === 'rose') ||
-      (color === 'ivory' && kind === 'rose'))
-  ) {
-    const drops =
-      color === 'blush'
-        ? [
-            [22, 32, 7],
-            [25, 34, 3],
-            [29, 18, 3],
-            [68, 63, 10],
-            [70, 59, 4],
-            [62, 70, 3],
-            [13, 62, 5],
-            [53, 9, 4],
-            [32, 78, 4],
-          ]
-        : [
-            [17, 42, 6],
-            [23, 44, 3],
-            [77, 48, 5],
-            [53, 83, 4],
-          ]
-    petals += drops
-      .map(
-        ([left, top, size]) =>
-          `<i class="dew" style="left:${left}%;top:${top}%;width:${size}em;height:${size * 0.92}em;transform:rotate(${-angle}deg)"></i>`,
-      )
-      .join('')
-  }
-  return `<div class="bloom ${kind} ${color}" style="${at(x, y, d, angle)} scaleY(${tilt})">${petals}</div>`
+  return `<div class="bloom ${kind} ${color}" style="left:${x}em;top:${y}em;width:${d}em;height:${d}em;transform:translate(-50%,-50%) rotate(${angle}deg) scaleY(${tilt})">${petals}</div>`
 }
 const leaf = (x, y, h, a, w = 0.42) =>
   `<i class="leaf" style="left:${x}em;top:${y}em;width:${(w * h).toFixed(1)}em;height:${h}em;transform:translate(-50%,-100%) rotate(${a}deg)"></i>`
@@ -75,61 +32,80 @@ function branch(x, y, h, a, buds = false) {
   return `<div class="sprig ${buds ? 'buds' : ''}" style="left:${((x * 100) / h).toFixed(2)}em;top:${((y * 100) / h).toFixed(2)}em;font-size:${(h / 100).toFixed(2)}em;transform:rotate(${a}deg)">${repeat(buds ? 6 : 8, (i) => `<i style="bottom:${i * 11 + 10}%;transform:rotate(${(i % 2 ? -1 : 1) * (66 - i * 4)}deg) scale(${1 - i * 0.05})"></i>`)}</div>`
 }
 const leaves = (points) => points.map((p) => leaf(...p)).join('')
-const blooms = (points) => points.map((p) => bloom(...p)).join('')
+// One large peony. Build rings from the far petals toward the lens.
+// Coordinates use a 600-unit square, centered on the flower's receptacle.
+function whorl(n, offset, radius, width, phase = 0) {
+  return repeat(n, (i) => {
+    const v = variation(i + offset)
+    const angle = offset + (360 * i) / n + v * 21
+    const length = radius * (0.86 + 0.25 * variation(i + phase + 1))
+    const breadth = width * (0.82 + 0.29 * variation(i + phase + 2))
+    const light = Math.cos(((angle + 45) * Math.PI) / 180)
+    return `<b class="corolla" style="--turn:${angle.toFixed(1)}deg;--length:${length.toFixed(1)}em;--span:${breadth.toFixed(1)}em;--shade:${(0.24 - 0.24 * light).toFixed(2)}"></b>`
+  })
+}
+function peony() {
+  const pollen = repeat(
+    43,
+    (i) =>
+      `<i style="transform:rotate(${i * 137.51}deg) scaleY(${(0.27 + 0.73 * variation(i + 1)).toFixed(2)})"></i>`,
+  )
+  const dew = [
+    [22, 34, 12],
+    [24, 33, 4],
+    [19, 41, 3],
+    [33, 19, 5],
+    [31, 20, 3],
+    [75, 31, 9],
+    [73, 34, 4],
+    [78, 29, 3],
+    [70, 65, 8],
+    [72, 65, 3],
+    [32, 68, 13],
+    [31, 65, 4],
+    [27, 72, 5],
+    [37, 83, 6],
+    [47, 29, 4],
+    [72, 45, 3],
+    [26, 79, 5],
+    [80, 53, 7],
+    [10, 29, 7],
+    [10, 31, 3],
+  ]
+  const drops = dew
+    .map(
+      ([x, y, d]) => `<i class="dew" style="left:${x}%;top:${y}%;width:${d}em;height:${d * 0.9}em"></i>`,
+    )
+    .join('')
+  return (
+    '<div class="peony"><div class="guard">' +
+    whorl(10, 8, 317, 267) +
+    '</div>' +
+    '<div class="mantle">' +
+    whorl(11, 32, 238, 189, 7) +
+    '</div>' +
+    '<div class="ruff">' +
+    whorl(10, 14, 161, 123, 13) +
+    '</div>' +
+    '<div class="pollen">' +
+    pollen +
+    '<u></u><u></u><u></u></div>' +
+    drops +
+    '</div>'
+  )
+}
 export function garden() {
   return (
     '<div class="art landscape"><div class="bouquet">' +
-    '<i class="mass"></i>' +
-    branch(423, 273, 297, -23) +
-    branch(440, 272, 290, 36) +
-    branch(421, 280, 282, 71) +
     leaves([
-      [395, 329, 316, 14],
-      [424, 333, 276, 60],
-      [351, 264, 229, -52],
-      [390, 341, 232, 69],
-      [259, 332, 177, -76],
-      [510, 308, 207, 39],
-      [584, 349, 226, 70],
-      [620, 387, 173, 103],
-      [345, 379, 227, -22],
-      [359, 393, 282, -39],
-      [242, 393, 136, -9],
-      [319, 364, 218, -82],
-      [391, 405, 150, 115],
+      [330, 362, 355, -36, 0.26],
+      [374, 365, 418, 39, 0.27],
+      [370, 390, 387, -76, 0.23],
+      [413, 331, 398, 79, 0.32],
+      [484, 345, 356, 107, 0.41],
+      [339, 554, 262, -58, 0.26],
     ]) +
-    branch(236, 388, 215, -61) +
-    branch(286, 224, 224, -43, true) +
-    branch(255, 239, 192, -36) +
-    branch(565, 241, 224, 42, true) +
-    branch(383, 270, 165, -31) +
-    blooms([
-      ['rose wine', 561, 115, 179, 24, 0.85],
-      ['rose cream', 344, 145, 163, -30, 0.85],
-      ['mum berry', 441, 102, 188, -6, 0.81],
-      ['rose wine', 698, 255, 217, 19],
-      ['rose apricot', 503, 336, 253, 2],
-      ['rose ivory', 587, 224, 198, 28, 0.95],
-      ['silk ivory', 226, 209, 169, -30, 0.86],
-      ['rose berry', 211, 353, 222, -35, 0.9],
-      ['rose cream', 296, 467, 212, -21],
-    ]) +
-    branch(432, 301, 168, 26, true) +
-    bloom('rose blush', 377, 272, 258, 32, 0.95) +
-    branch(294, 498, 150, -34, true) +
-    branch(266, 486, 192, -64) +
-    branch(196, 464, 155, -39, true) +
-    leaves([
-      [437, 484, 183, 38],
-      [447, 484, 172, 66],
-      [447, 463, 127, -27],
-      [584, 471, 196, 60],
-      [413, 511, 121, -60],
-    ]) +
-    branch(418, 521, 173, -9) +
-    bloom('silk ivory', 548, 407, 197, 11, 0.89) +
-    bloom('mum berry', 694, 448, 222, 5, 0.85) +
-    branch(654, 457, 153, 5, true) +
+    peony() +
     '</div><i class="drift"></i><i class="drift second"></i><i class="drift third"></i></div>'
   )
 }

@@ -7,29 +7,6 @@
   display: block;
   pointer-events: none;
 }
-#garden {
-  position: absolute;
-  bottom: 0;
-  right: -4%;
-  width: 57%;
-  container-type: inline-size;
-}
-.landscape {
-  width: 700em;
-  height: 450em;
-  font-size: calc(100cqw / 700);
-  bottom: 0;
-}
-.bouquet {
-  inset: 0;
-  transform-origin: 70% 100%;
-  filter: drop-shadow(17em 23em 18em #4d1f263b);
-}
-.mass {
-  inset: 22% -7% -27% 26%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #281817 52%, #394531 65%, transparent 70%);
-}
 /* Petal palettes, from the thin translucent rim to the heart. */
 .blush {
   --rim: #fff4ed;
@@ -276,23 +253,6 @@
     radial-gradient(ellipse, #ffe7b955 8%, transparent 63%) 0 0 / 2.4em 2.7em;
   transform: rotate(27deg);
 }
-.silk u i {
-  width: 3%;
-  height: 50%;
-  transform-origin: 50% 170%;
-  bottom: 85%;
-  left: 49%;
-  background: linear-gradient(#efe1b0, #1f121a 38%, #170d18);
-}
-.silk u i:before {
-  content: '';
-  width: 265%;
-  height: 26%;
-  left: -75%;
-  border-radius: 70%;
-  background: linear-gradient(110deg, #f3cf91, #564036 44%, #140d19);
-  box-shadow: 1.6em 2em 0 #1f151f;
-}
 .daisy b {
   width: 15%;
   height: 52%;
@@ -470,38 +430,6 @@
   background:
     radial-gradient(ellipse at 78% 16%, #ffa99633, transparent 55%),
     linear-gradient(105deg, #74102230, transparent 29%);
-}
-.landscape .bloom {
-  filter: drop-shadow(5em 11em 7em #2f051675);
-}
-.landscape .wine,
-.landscape .cream,
-.landscape .mum {
-  filter: blur(0.57em) brightness(0.91) drop-shadow(3em 6em 7em #2d1315a3);
-}
-.landscape .blush {
-  filter: drop-shadow(3em 14em 10em #5007148c);
-}
-.landscape .blush:before {
-  content: '';
-  inset: 0;
-  z-index: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 73% 68%, #ff927433, transparent 55%),
-    radial-gradient(ellipse at 25% 15%, #fff8de42, transparent 57%);
-}
-.landscape .berry.rose {
-  filter: drop-shadow(2em 10em 6em #40021475) saturate(1.15);
-}
-.landscape .sprig:first-of-type {
-  filter: blur(1em);
-}
-.landscape .sprig:not(.buds) i {
-  box-shadow:
-    inset 1em 0 1em #ecf0cc42,
-    inset -1em -1em 4em #323e2990,
-    2em 1em 3em #1714083b;
 }
 /* Soft studio background, paper, satin and ceramic finishes */
 .bunch {
@@ -730,45 +658,6 @@
   transform: rotate(-32deg);
   height: 90%;
 }
-/* Irregular folds, moisture and shallow depth of field in the macro arrangement */
-.landscape .rose b:nth-child(6n + 2) {
-  border-radius: 36% 64% 63% 37% / 41% 38% 62% 59%;
-}
-.landscape .rose b:nth-child(5n + 3) {
-  border-radius: 69% 31% 40% 60% / 55% 56% 44% 45%;
-}
-.landscape .rose b:nth-child(5n + 3):after {
-  height: 12%;
-  width: 67%;
-  left: 32%;
-  transform: rotate(-6deg);
-}
-.landscape .rose b:nth-child(7n + 4):before {
-  background:
-    linear-gradient(73deg, transparent 15%, #7d00231a 25%, #fffaea3b 38%, transparent 58%),
-    radial-gradient(ellipse at 44% -3%, #fff9e563, transparent 38%);
-}
-.landscape .rose b:nth-child(n + 11) {
-  box-shadow:
-    inset 0 2em 4em var(--rim),
-    inset 0 -7em 9em var(--core),
-    2em 2em 7em #5c091884;
-}
-.landscape .rose b:nth-child(n + 14) {
-  background: radial-gradient(
-    ellipse 55% 89% at 50% 100%,
-    var(--core) 45%,
-    var(--deep) 75%,
-    var(--mid) 95%,
-    var(--lit) 115%
-  );
-}
-.landscape .rose b:nth-child(n + 17) {
-  background: linear-gradient(155deg, var(--lit), var(--mid) 25%, var(--core) 70%);
-}
-.landscape .rose b:nth-child(n + 22) {
-  background: linear-gradient(95deg, var(--deep), var(--mid), var(--core));
-}
 .dew {
   border-radius: 61% 46% 58% 54%;
   z-index: 2;
@@ -777,31 +666,9 @@
     radial-gradient(ellipse at 70% 85%, #fffeefdd 4%, transparent 48%),
     linear-gradient(134deg, #59092340, transparent 70%);
   box-shadow:
-    inset 0.5em 0.5em 1.6em #4e002755,
-    0.6em 1.4em 1.6em #60001361;
-}
-.landscape .sprig:not(.buds) i:nth-child(3n) {
-  border-radius: 72% 43% 64% 31%;
-  width: 15em;
-}
-.landscape .sprig:not(.buds) i:nth-child(4n) {
-  height: 22em;
-  background: radial-gradient(ellipse at 63% 14%, #6e805b, #334733 68%, #17211c);
-}
-.landscape .buds i:before,
-.landscape .buds i:after {
-  font-size: 0.88em;
-}
-.landscape .sprig.buds {
-  filter: drop-shadow(0.9em 2em 1.8em #4227184a);
-}
-.landscape .leaf {
-  border-radius: 1% 84% 0 100%;
-}
-.landscape .bloom:after {
-  background:
-    linear-gradient(138deg, #ffecd54d 6%, transparent 42%, #57091366 87%),
-    repeating-radial-gradient(ellipse at 43% 37%, #7e141607 0 0.15em, transparent 0.55em 1.56em);
+    inset 1em 1.8em 2em #4602216b,
+    1em 1.9em 1.6em #5903149e,
+    1em 3em 3em #55001557;
 }
 .bunch .leaf {
   box-shadow:
@@ -827,8 +694,8 @@
 }
 .drift {
   top: 0;
-  left: 7%;
-  width: 36em;
+  left: 13%;
+  width: 31em;
   height: 27em;
   border-radius: 81% 19% 60% 40% / 30% 62% 38% 70%;
   background: radial-gradient(ellipse at 52% 120%, #b72d44, #ea737b 46%, #ffbec1 77%, #fff0df);
@@ -845,13 +712,13 @@
   transform: rotate(-7deg);
 }
 .drift.second {
-  left: 41%;
+  left: 30%;
   width: 22em;
   height: 14em;
 }
 .drift.third {
-  left: 86%;
-  filter: blur(1.4em);
+  left: 92%;
+  filter: blur(2em);
 }
 @keyframes flutter {
   0% {
@@ -859,7 +726,7 @@
     opacity: 0;
   }
   10% {
-    opacity: 0.96;
+    opacity: 0.9;
   }
   28% {
     transform: translate(-84em, 96em) rotateZ(115deg) rotateX(70deg);
@@ -868,26 +735,18 @@
     transform: translate(-45em, 198em) rotateZ(186deg) rotateX(136deg);
   }
   70% {
-    transform: translate(-128em, 322em) rotateZ(260deg) rotateX(216deg);
-    opacity: 0.92;
+    transform: translate(-97em, 322em) rotateZ(260deg) rotateX(216deg);
+    opacity: 0.83;
   }
   94%,
   100% {
-    transform: translate(-101em, 465em) rotateZ(370deg) rotateX(330deg);
+    transform: translate(-101em, 620em) rotateZ(370deg) rotateX(330deg);
     opacity: 0;
-  }
-}
-@keyframes breeze {
-  from {
-    transform: rotate(-0.6deg) translateX(-2em);
-  }
-  to {
-    transform: rotate(0.65deg) translateX(3em);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .drift {
-    animation: flutter 13s -4.5s linear infinite;
+    animation: flutter 13s -6.2s linear infinite;
   }
   .drift.second {
     animation-duration: 17s;
@@ -895,9 +754,435 @@
   }
   .drift.third {
     animation-duration: 15s;
-    animation-delay: -9s;
+    animation-delay: -12s;
   }
   .bouquet {
-    animation: breeze 7s ease-in-out infinite alternate;
+    animation: approach 1.45s cubic-bezier(0.18, 0.7, 0.23, 1);
+  }
+}
+/* Macro peony. The irregular outlines are shared by all three whorls. */
+#garden {
+  position: absolute;
+  inset: 0 -6% 0 auto;
+  width: 55%;
+  container-type: inline-size;
+}
+.landscape {
+  width: 700em;
+  height: 600em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: calc(100cqw / 700);
+}
+.bouquet {
+  inset: 0;
+}
+.landscape .leaf {
+  opacity: 0.53;
+  box-shadow: inset 0 16em 33em #091409bf;
+  filter: blur(2em);
+}
+.landscape .leaf:nth-child(2n) {
+  opacity: 0.39;
+}
+.peony {
+  width: 600em;
+  height: 600em;
+  left: 58%;
+  top: 55%;
+  transform: translate(-50%, -50%) rotate(-21deg) scale(1.18, 1.06);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #4c061e 45%, #730627 71%, transparent 94%);
+}
+.guard,
+.mantle,
+.ruff {
+  inset: 0;
+}
+.guard {
+  --base: #460219;
+  --dark: #930c31;
+  --mid: #c3133b;
+  --pink: #ff929c;
+  --edge: #ffded0;
+}
+.mantle {
+  --base: #650625;
+  --dark: #b6143d;
+  --mid: #f43c5b;
+  --pink: #ffa297;
+  --edge: #fff0db;
+}
+.ruff {
+  --base: #450515;
+  --dark: #a00a30;
+  --mid: #e9163d;
+  --pink: #ffac9e;
+  --edge: #ffd9be;
+}
+.corolla {
+  height: var(--length);
+  width: var(--span);
+  left: 50%;
+  top: 50%;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) rotate(var(--turn));
+  border-radius: 61% 42% 46% 65% / 34% 45% 64% 78%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 39% 80% at 99% 65%, #390017cc 10%, transparent 98%),
+    radial-gradient(ellipse 38% 100% at -6% 63%, #4c001599 8%, transparent 94%),
+    linear-gradient(10deg, transparent 55%, rgba(54, 0, 10, var(--shade))),
+    radial-gradient(ellipse 61% 45% at 40% 0%, var(--edge), transparent 54%),
+    radial-gradient(ellipse 45% 71% at 70% 96%, #470117bf, transparent),
+    radial-gradient(ellipse 53% 80% at 53% 106%, var(--base) 18%, var(--dark) 60%, transparent 96%),
+    radial-gradient(ellipse 92% 80% at 56% 114%, var(--dark) 12%, var(--mid) 86%, transparent 110%),
+    linear-gradient(
+      105deg,
+      var(--dark),
+      var(--mid) 13%,
+      var(--pink) 31%,
+      var(--mid) 49%,
+      var(--dark) 67%,
+      var(--pink) 86%,
+      var(--edge)
+    );
+  box-shadow:
+    inset 0 3em 6em #ffe4c399,
+    inset 0 -30em 42em var(--base);
+}
+.corolla:nth-child(3n) {
+  border-radius: 42% 53% 55% 67% / 51% 34% 92% 71%;
+}
+.corolla:nth-child(3n + 1) {
+  border-radius: 56% 67% 46% 53% / 27% 49% 66% 89%;
+}
+.corolla:before {
+  content: '';
+  inset: 0;
+  border-radius: inherit;
+  background:
+    repeating-conic-gradient(
+      from 37deg at 49% 105%,
+      #7a001307,
+      transparent 1deg,
+      #fff1 1.31deg,
+      transparent 1.7deg 2.5deg,
+      #5c00160c 3deg,
+      transparent 3.4deg 5deg
+    ),
+    conic-gradient(
+      from -47deg at 54% 106%,
+      #63021f99,
+      transparent 21deg,
+      #ffc7ad22 26deg,
+      transparent 29deg,
+      #830a2938 32deg,
+      transparent 37deg,
+      #ffd7ae19 41deg,
+      transparent 46deg,
+      #77051833 56deg,
+      #fff1 63deg,
+      transparent 68deg,
+      #54001799 79deg
+    );
+}
+.corolla:after {
+  content: '';
+  width: 70%;
+  height: 13%;
+  left: 9%;
+  top: 0;
+  border-radius: 67% 40% 60% 42% / 99% 53% 61% 16%;
+  background:
+    radial-gradient(ellipse 62% 127% at 39% 124%, var(--pink) 4%, var(--mid) 32%, transparent 79%),
+    linear-gradient(100deg, var(--mid), var(--edge) 36%, var(--pink) 65%, var(--edge));
+  box-shadow: 0 4em 7em #73001d66;
+  transform: rotate(-12deg);
+  mask-image: linear-gradient(90deg, transparent, #000 21% 74%, transparent);
+}
+.corolla:nth-child(even):after {
+  width: 61%;
+  height: 14%;
+  top: 1.5%;
+  left: 30%;
+  transform: rotate(9deg);
+}
+.corolla:nth-child(5n):after {
+  width: 52%;
+  left: 13%;
+  height: 10%;
+  transform: rotate(-10deg);
+}
+.peony:after {
+  content: '';
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 28% 24%, #fff1db36, transparent 45%),
+    linear-gradient(143deg, #ffcda91f, transparent 38% 46%, #3800174d 75%, #19000bbf);
+  mask-image: radial-gradient(closest-side, #000 77%, transparent 100%);
+}
+.pollen {
+  inset: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #230918 19%, #9d3d0f 42%, #66082b55 67%, transparent);
+}
+.pollen i {
+  width: 1.25em;
+  left: 49%;
+  height: 49%;
+  top: 1%;
+  transform-origin: 50% 100%;
+  border-radius: 100% 0;
+  box-shadow:
+    3em 0 #b95b1d,
+    -3em 0 #ffb626;
+  background: linear-gradient(#ffe372, #d98820 49%, #f8da84);
+}
+.pollen i:before,
+.pollen i:after {
+  content: '';
+  width: 4em;
+  height: 9em;
+  left: -2em;
+  top: 0;
+  border-radius: 60% 40% 50% 40%;
+  background: linear-gradient(95deg, #b24e08, #fff7a4 31%, #ffbf36 65%, #c15a10);
+  transform: rotate(19deg);
+  box-shadow:
+    -6em 6em 0 -1em #ffc043,
+    3em 9em 0 -1em #ffa712,
+    0 1em 2em #771608;
+}
+.pollen i:after {
+  transform: rotate(-16deg);
+  top: 29%;
+  left: 5em;
+}
+.pollen u {
+  inset: 40% 46% 47% 46%;
+  transform-origin: 50% 85%;
+  border-radius: 61% 57% 62% 48%;
+  background: radial-gradient(
+    ellipse at 24% 27%,
+    #fbba4a,
+    #d8770f 21%,
+    #8d510d 39%,
+    #41260d 61%,
+    #2a1c0c
+  );
+  box-shadow: 2em 4em 5em #620317c0;
+}
+.pollen u:before {
+  content: '';
+  inset: 0 0 60%;
+  border-radius: 28% 52% 31% 65%;
+  background: linear-gradient(160deg, #fff28d, #f48932 32%, #951534);
+  transform: rotate(-32deg);
+}
+@keyframes approach {
+  from {
+    transform: scale(1.045) rotate(2.5deg);
+  }
+}
+@media (max-width: 700px) {
+  #garden {
+    position: relative;
+    width: min(116%, 560px);
+    margin: 8px 0 0;
+    left: 50%;
+    transform: translateX(-50%);
+    aspect-ratio: 700/465;
+  }
+  .landscape {
+    top: 0;
+    transform: none;
+  }
+  .peony {
+    left: 51%;
+    top: 54%;
+    transform: translate(-50%, -50%) rotate(-16deg) scale(1.16, 0.95);
+  }
+}
+/* The uneven petal margins fold back towards the light. */
+@supports (clip-path: shape(from 0% 0%, line to 50% 0%, line to 100% 100%, close)) {
+  .peony .corolla {
+    border-radius: 0;
+    overflow: visible;
+    clip-path: shape(
+      from 47% 100%,
+      curve to 3% 39% with 29% 79% / -5% 76%,
+      curve to 11% 21% with 4% 29% / 10% 29%,
+      curve to 31% 7% with 14% 7% / 28% 12%,
+      curve to 53% 4% with 41% -2% / 46% 8%,
+      curve to 62% 3% with 57% 0% / 56% 2%,
+      curve to 85% 10% with 74% 0% / 72% 12%,
+      curve to 98% 37% with 101% 14% / 90% 27%,
+      curve to 54% 100% with 104% 60% / 86% 77%,
+      close
+    );
+  }
+  .peony .corolla:nth-child(3n) {
+    clip-path: shape(
+      from 47% 100%,
+      curve to 4% 44% with 38% 69% / 16% 90%,
+      curve to 6% 23% with 0% 31% / 10% 34%,
+      curve to 19% 11% with 3% 9% / 12% 16%,
+      curve to 33% 6% with 28% 5% / 29% 12%,
+      curve to 51% 7% with 43% -6% / 42% 8%,
+      curve to 66% 2% with 60% 8% / 55% -1%,
+      curve to 85% 7% with 78% -2% / 77% 9%,
+      curve to 94% 32% with 97% 6% / 87% 25%,
+      curve to 54% 100% with 111% 51% / 58% 88%,
+      close
+    );
+  }
+  .peony .corolla:nth-child(3n + 1) {
+    clip-path: shape(
+      from 46% 100%,
+      curve to 4% 36% with 16% 86% / -5% 73%,
+      curve to 20% 15% with 7% 18% / 16% 26%,
+      curve to 34% 7% with 22% 7% / 29% 11%,
+      curve to 50% 3% with 40% -1% / 44% 8%,
+      curve to 61% 6% with 54% 0% / 60% 2%,
+      curve to 78% 8% with 66% 17% / 71% 1%,
+      curve to 90% 23% with 87% 5% / 84% 18%,
+      curve to 54% 100% with 117% 45% / 68% 81%,
+      close
+    );
+  }
+}
+
+.peony .corolla:nth-child(4n + 2):after {
+  width: 79%;
+  height: 21%;
+  top: -10%;
+  transform: rotate(12deg);
+}
+.peony .corolla:nth-child(3n):after {
+  width: 56%;
+  height: 24%;
+  top: -8%;
+  left: 8%;
+  transform: rotate(-17deg);
+}
+.corolla:nth-child(odd):before {
+  background:
+    repeating-conic-gradient(
+      at 62% 105%,
+      #830e211c,
+      transparent 0.7deg,
+      #fff1 0.85deg,
+      transparent 1.1deg 2deg,
+      #5c001610 2.6deg,
+      transparent 3deg 3.4deg
+    ),
+    conic-gradient(
+      from -44deg at 62% 105%,
+      #81012b8f,
+      transparent 11deg,
+      #fff2d138 17deg,
+      #820c2b28 20deg,
+      #ffb6bc52 26deg,
+      transparent 31deg,
+      #ffb4a640 38deg,
+      #6c0d2980 54deg,
+      transparent 60deg,
+      #ffe9cf61 62deg,
+      #5c142c 82deg
+    );
+}
+.peony .guard .corolla:before {
+  box-shadow: inset 16em -26em 50em #450021a8;
+}
+.mantle {
+  background: radial-gradient(closest-side, #430112 50%, #4c0018ab 69%, transparent 91%);
+}
+.ruff {
+  background: radial-gradient(closest-side, #440418 28%, #64011aa8 46%, transparent 61%);
+}
+.pollen u:nth-of-type(2) {
+  transform: rotate(126deg);
+}
+.pollen u:nth-of-type(3) {
+  transform: rotate(239deg);
+}
+.pollen i:nth-child(3n) {
+  opacity: 0.72;
+}
+.pollen i:nth-child(3n + 1):before {
+  transform: rotate(-11deg);
+}
+.pollen i:nth-child(odd):after {
+  left: -5em;
+  transform: rotate(-7deg);
+}
+
+.guard .corolla:nth-child(odd):after,
+.ruff .corolla:nth-child(3n + 2):after {
+  height: 8%;
+  transform: rotate(-19deg);
+  top: 4%;
+}
+.mantle .corolla:nth-child(3n + 1):after {
+  height: 19%;
+  transform: rotate(21deg);
+  top: -12%;
+  width: 79%;
+}
+.corolla:nth-child(4n):after {
+  opacity: 0.62;
+}
+.corolla:nth-child(3n + 2) {
+  box-shadow: inset -32em -50em 35em #490012b8;
+}
+.mantle {
+  filter: drop-shadow(7em 13em 10em #4d011c8a);
+}
+.ruff {
+  filter: drop-shadow(4em 9em 6em #40031ca3);
+}
+.pollen {
+  filter: drop-shadow(1em 3em 2em #3d080fc7);
+}
+.pollen u:before {
+  box-shadow:
+    -4em 4em 0 -2em #f69407,
+    7em 1em 0 -3em #ffe871;
+  transform: rotate(-49deg);
+}
+
+.peony .dew:nth-child(odd) {
+  border-radius: 58% 47% 67% 44%;
+  transform: rotate(23deg);
+}
+/* Tiny loose grains along the inner folds */
+.pollen:before {
+  content: '';
+  top: 50%;
+  left: 50%;
+  height: 2em;
+  width: 2em;
+  border-radius: 50%;
+  box-shadow:
+    62em -47em #ffa74e,
+    57em -48em #ffdb6a,
+    46em -56em #ffaf60,
+    52em -45em #fda,
+    36em 72em #fdb23e,
+    34em 75em #ffe097,
+    39em 74em #df7824,
+    -61em 67em #ffba51,
+    -63em 70em #ffbc3b,
+    -56em 68em #ffa430,
+    -76em -23em #ffdc71,
+    -90em -26em #ffe289,
+    -84em -30em #ffc449,
+    -88em -23em #ffb35d;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .peony {
+    transform: translate(-50%, -50%) rotate(-21deg) scale(1.21, 1.18);
   }
 }
