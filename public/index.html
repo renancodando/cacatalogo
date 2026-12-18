@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffbf6" />
+    <meta
+      name="description"
+      content="Conheça a Flora. Escolha buquês, arranjos e presentes artesanais e combine seu pedido pelo WhatsApp."
+    />
+    <title>Flora — Floricultura artesanal</title>
+    <link
+      rel="preload"
+      href="/fonts/fraunces-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/flowers.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/shop.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <button class="mobile" aria-label="Menu" data-action="menu"><i class="icon menu"></i></button>
+        <a class="logo" href="/"
+          ><i aria-hidden="true"><b></b></i>Flora</a
+        >
+        <nav>
+          <a href="#catalogo">Catálogo</a><button data-action="about">Sobre nós</button
+          ><button data-action="help">Como comprar</button>
+        </nav>
+        <div class="actions">
+          <button aria-label="Buscar" data-action="search"><i class="icon search"></i></button>
+          <button aria-label="Favoritos" data-action="favorites"><i class="icon heart"></i></button>
+          <button class="primary basket" data-action="cart">
+            <i class="icon bag"></i><span>Sacola</span><b id="count">0</b>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="intro">
+            <div class="eyebrow"><i></i> Floricultura artesanal</div>
+            <h1>Flores que falam<br /><em>por você.</em></h1>
+            <p>
+              Buquês e arranjos feitos à mão para celebrar<br class="wide" />
+              os pequenos e grandes momentos da vida.
+            </p>
+            <a href="#catalogo" class="primary">Explorar catálogo <i class="icon arrow"></i></a>
+          </div>
+          <div id="garden" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section class="wrap" id="catalogo">
+        <div class="row">
+          <h2>Nosso catálogo<i class="rays"></i></h2>
+          <button class="outline" data-action="filter"><i class="icon tune"></i>Filtros</button>
+        </div>
+        <div class="row toolbar">
+          <div id="categories"></div>
+          <label class="sort"
+            ><span>Ordenar por</span>
+            <select aria-label="Ordenar por" id="sort">
+              <option>Mais populares</option>
+              <option>Menor preço</option>
+              <option>Maior preço</option>
+              <option>Nome (A–Z)</option>
+            </select></label
+          >
+        </div>
+        <div id="active"></div>
+        <div id="products" aria-live="polite">Carregando catálogo…</div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <a class="logo" href="/"
+          ><i aria-hidden="true"><b></b></i>Flora</a
+        ><button data-action="about">Sobre nós</button><button data-action="help">Como comprar</button
+        ><a href="/admin">Área administrativa</a>
+      </div>
+    </footer>
+    <dialog aria-label="Detalhes e opções">
+      <button class="close" aria-label="Fechar" data-action="close">×</button>
+      <div id="panel"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

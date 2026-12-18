@@ -1,0 +1,23 @@
+# Flora
+
+Vitrine de floricultura em português brasileiro com painel administrativo. Todas as flores, folhas, embalagens, marca e ícones são desenhados em CSS. O JavaScript monta os elementos, administra a sacola e conversa com uma API do mesmo servidor. Não há imagens, dependências externas em execução ou serviços de terceiros no carregamento.
+
+## Executar
+
+Use Node.js 24 ou superior, com SQLite nativo. Na raiz do projeto, execute `npm start`. Não é necessário instalar pacotes. Acesse http://localhost:3000 e http://localhost:3000/admin. Reinicie o servidor após alterar arquivos do site, pois eles são lidos e compactados na inicialização.
+
+Na primeira execução sem `ADMIN_PASSWORD`, o servidor gera uma senha aleatória em `data/admin-password`. Leia com `cat data/admin-password` no Linux ou `Get-Content data/admin-password` no PowerShell. Guarde essa senha e não compartilhe o arquivo. Use o botão Sair em computadores compartilhados.
+
+## Personalizar e publicar
+
+1. Substitua a marca e os textos em `public/index.html`, `public/admin.html` e `public/shop.js`. Os nomes, preços e descrições iniciais são fictícios.
+2. No painel, ajuste os produtos e informe o telefone de pedidos com 55, DDD e número. Sem o telefone, a sacola permite copiar o resumo. Com o telefone, abre o WhatsApp com a mensagem pronta para o cliente enviar. Entrega, pagamento e disponibilidade são combinados no atendimento. Não há cobrança nem registro de pedidos no servidor.
+3. Use uma hospedagem Node com uma instância e disco persistente. Configure HTTPS no proxy, `NODE_ENV=production`, `ADMIN_PASSWORD` com uma senha única de pelo menos 12 caracteres e `DATA_DIR` apontando para o volume privado. `PORT` tem valor padrão 3000. Publique apenas pelo servidor Node. Não exponha a pasta de dados. Não use hospedagem exclusivamente estática.
+4. Faça backups consistentes do SQLite com o comando .backup do SQLite ou copie o banco com a aplicação parada. Teste a restauração. As sessões administrativas duram oito horas e expiram ao reiniciar o processo.
+
+## Manutenção
+
+- `store.js` concentra SQLite, criação de tabelas e dados iniciais. O banco padrão é `data/flora.db`. O catálogo de exemplo é criado somente na primeira inicialização. Para usar um banco remoto, substitua o adaptador e aguarde métodos assíncronos nas rotas.
+- `server.js` serve arquivos e a API JSON. A leitura pública em `GET /api/catalog` retorna apenas produtos publicados. A sessão iniciada em `POST /api/login` permite `GET /api/admin`, `POST /api/products`, `PUT` e `DELETE /api/products/:id`, `PUT /api/phone` e `POST /api/logout`. Os preços são inteiros em centavos.
+- `public/art.js` e `public/flowers.css` definem as ilustrações. Preserve a ordem dos estilos existentes ao adicionar composições, pois o banco armazena seus índices. As fontes locais DM Sans e Fraunces estão sob a SIL Open Font License. Os textos das licenças acompanham os arquivos.
+- `npm test` verifica a API num banco isolado, incluindo autenticação, validação, publicação, persistência após reinício e exclusão.
