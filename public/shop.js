@@ -1,4 +1,4 @@
-import { garden } from './art.js'
+import { garden, productArt } from './art.js'
 import { $, categories, api, dialog, show, esc, money, picture, notify } from './ui.js'
 
 $('#garden').innerHTML = garden()
@@ -34,10 +34,26 @@ function sync() {
     notify('Armazenamento indisponível. Alterações apenas nesta página.')
   }
 }
+// Build the detailed CSS petals only when their card approaches the viewport.
+const artwork = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected) continue
+      const p = find(Number(target.dataset.art))
+      target.innerHTML = productArt(p.style, p.category)
+      artwork.unobserve(target)
+    }
+  },
+  { rootMargin: '120px' },
+)
+const hero = $('.hero')
+new IntersectionObserver(([entry]) => {
+  hero.classList.toggle('offscreen', !entry.isIntersecting)
+}).observe(hero)
 function card(p) {
   return `<article class="card">
     <button class="product" data-action="detail" data-id="${p.id}">
-    ${picture(p)}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
+    <div class="picture t${p.style}" data-art="${p.id}"></div>${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
     <h3>${esc(p.name)}</h3><span class="price">${money(p.price)}</span></button>
     ${favorite(p)}
     <button class="round plus" aria-label="Adicionar ${esc(p.name)}" data-action="add" data-id="${p.id}">+</button>
@@ -84,7 +100,9 @@ function render() {
   $('#active').innerHTML = filters.length
     ? `<div class="row">${filters.join(' · ')}${button('reset', 'Limpar ×', '')}</div>`
     : ''
+  artwork.disconnect()
   $('#products').innerHTML = items.map(card).join('') || empty('Nenhuma flor encontrada')
+  document.querySelectorAll('[data-art]').forEach((el) => artwork.observe(el))
 }
 $('#sort').onchange = render
 function catalog() {
@@ -178,6 +196,12 @@ document.addEventListener('click', async (event) => {
     id = Number(el.dataset.id)
   if (info[action]) return show(info[action])
   switch (action) {
+    case 'motion': {
+      const paused = hero.classList.toggle('paused')
+      el.title = paused ? 'Retomar animações' : 'Pausar animações'
+      el.setAttribute('aria-label', el.title)
+      break
+    }
     case 'category':
       category = el.textContent
       render()
