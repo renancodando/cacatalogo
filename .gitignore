@@ -1,2 +1,5 @@
 data/
 test-data-*/
+.vercel/
+.env*
+node_modules/

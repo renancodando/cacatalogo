@@ -6,7 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "start": "node server.js",
+    "start": "node local.js",
     "test": "node --test"
   }
 }

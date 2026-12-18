@@ -104,4 +104,9 @@ api('admin')
     data = result
     dashboard()
   })
-  .catch(() => login())
+  .catch((err) => {
+    if (err.status === 503)
+      main.innerHTML =
+        '<div class="box"><h2>Painel em configuração</h2><p>A administração ainda não está disponível. A loja continua aberta.</p><a href="/" class="primary">Ver catálogo</a></div>'
+    else login()
+  })

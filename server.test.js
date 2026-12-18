@@ -10,7 +10,7 @@ test('catálogo, autorização e persistência', async (t) => {
   const password = randomUUID()
   let server, base
   async function start() {
-    server = spawn(process.execPath, ['server.js'], {
+    server = spawn(process.execPath, ['local.js'], {
       env: { ...process.env, PORT: '0', DATA_DIR: dir, ADMIN_PASSWORD: password },
     })
     const [line] = await once(server.stdout, 'data')
@@ -65,4 +65,26 @@ test('catálogo, autorização e persistência', async (t) => {
   await request('logout', 'POST', {})
   cookie = previous
   await request('admin', 'GET', undefined, 401)
+})
+
+test('função Vercel sem credenciais serve catálogo e bloqueia escrita sem disco', async (t) => {
+  const { createServer } = await import('node:http')
+  for (const name of ['UPSTASH_REDIS_REST_URL', 'KV_REST_API_URL']) {
+    const old = process.env[name]
+    delete process.env[name]
+    t.after(() => {
+      if (old !== undefined) process.env[name] = old
+    })
+  }
+  const { default: handler } = await import('./api/handler.js')
+  const server = createServer(handler).listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => server.close())
+  const url = 'http://127.0.0.1:' + server.address().port + '/api/'
+  for (const path of ['catalog', 'handler?route=catalog']) {
+    const response = await fetch(url + path)
+    assert.equal(response.status, 200)
+    assert.equal((await response.json()).products.length, 8)
+  }
+  assert.equal((await fetch(url + 'products/1', { method: 'DELETE' })).status, 503)
 })

@@ -1,64 +1,7 @@
 import { DatabaseSync } from 'node:sqlite'
 import { mkdirSync } from 'node:fs'
 
-const examples = [
-  [
-    'Rosas de Amor',
-    'Buquês',
-    15990,
-    'Rosas vermelhas e rosadas com folhagens, papel kraft e laço de cetim. Uma escolha romântica para surpreender.',
-    'Mais vendido',
-  ],
-  [
-    'Doce Margarida',
-    'Arranjos',
-    11990,
-    'Margaridas brancas e folhagens em um arranjo delicado com base de cerâmica.',
-    '',
-  ],
-  [
-    'Tulipas Rosé',
-    'Buquês',
-    18990,
-    'Tulipas em tons de rosa, envoltas em papel pastel e finalizadas com fita. Disponibilidade conforme a estação.',
-    'Novidade',
-  ],
-  [
-    'Jardim Secreto',
-    'Vasos',
-    14990,
-    'Flores do campo em lilás, amarelo e branco acompanhadas de vaso decorativo.',
-    '',
-  ],
-  [
-    'Carinho em Flor',
-    'Presentes',
-    9990,
-    'Rosas claras com cartão para sua mensagem e embalagem de presente.',
-    '',
-  ],
-  [
-    'Sol da Manhã',
-    'Arranjos',
-    12990,
-    'Arranjo de flores alaranjadas e vermelhas com toques de amarelo em base de cerâmica.',
-    '',
-  ],
-  [
-    'Sonho Lilás',
-    'Buquês',
-    13990,
-    'Flores lilás, rosa e branco com folhagens e acabamento em fita.',
-    '',
-  ],
-  [
-    'Feliz Primavera',
-    'Presentes',
-    16990,
-    'Um buquê colorido de flores da estação acompanhado de cartão e caixa de chocolates.',
-    '',
-  ],
-]
+import { examples } from './examples.js'
 export function openStore(dir) {
   mkdirSync(dir, { recursive: true, mode: 0o700 })
   const db = new DatabaseSync(dir + '/flora.db')
